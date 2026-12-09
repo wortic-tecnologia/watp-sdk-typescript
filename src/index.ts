@@ -10,6 +10,11 @@ export {
   verifyNodeSignature,
 } from "./auth.js";
 export {
+  ed25519Mensagem,
+  signNodeEd25519,
+  verifyNodeEd25519,
+} from "./ed25519.js";
+export {
   assertValidMessageEnvelope,
   validateMessageEnvelope,
 } from "./envelope.js";
