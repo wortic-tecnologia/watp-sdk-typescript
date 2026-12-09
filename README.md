@@ -117,3 +117,14 @@ Este scaffold nao inclui ainda:
 - verificacao de `signature`
 - SDK de registry/discovery
 - testes de conformidade
+
+## Node signatures (Ed25519) and receipts
+
+`signNodeEd25519(seed, sender, hash)` signs `"WATP-ED25519-V1\n" + sender + "\n" + hash` and returns `ed25519=<128 hex>`;
+`verifyNodeEd25519(pub, sender, hash, signature)` checks it. The hosted trail at https://watp.wortic.com returns a receipt
+signed the same way, with `watp.wortic.com` as the sender; the node public key is at https://watp.wortic.com/api/v1/node.
+
+## Hosted trail
+
+Record negotiations with a receipt signed by the node at https://watp.wortic.com (REST, MCP and A2A). Free plan with
+1,000 messages a month: https://watp.wortic.com/precos. Quick start: https://watp.wortic.com/docs#comecar

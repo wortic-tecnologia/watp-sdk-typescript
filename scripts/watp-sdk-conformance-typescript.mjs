@@ -16,7 +16,7 @@ if (!sdkEntry) {
   console.error(`FAIL TypeScript SDK dist entry not found. Tried: ${sdkEntryCandidates.join(", ")}`);
   process.exit(1);
 }
-const { buildNodeSignature, computeMessageHash, validateMessageEnvelope, verifyNodeSignature } = await import(sdkEntry);
+const { buildNodeSignature, computeMessageHash, signNodeEd25519, validateMessageEnvelope, verifyNodeEd25519, verifyNodeSignature } = await import(sdkEntry);
 const expected = new Map([
   ["valid-hash-interest.json", true],
   ["valid-hash-concluded-payment-url.json", true],
@@ -64,6 +64,15 @@ const wholeNumberHash = await computeMessageHash({
 });
 if (wholeNumberHash !== "351a76ec467a22fcdde02586af196e866f0fd07e3609b3b145be568b4e02d56a") {
   console.error("FAIL PHP-compatible whole-number float hash vector");
+  process.exit(1);
+}
+
+const semente = new Uint8Array(32).fill(7);
+const pub = Buffer.from("ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c", "hex");
+const hashEd = "4c5ee5b2dc6a546afe29b11a0e7d20dd41d7dd61bcca4b119a1310c8c3b54475";
+const assinaturaEd = signNodeEd25519(semente, "no-a", hashEd);
+if (assinaturaEd !== "ed25519=6c456d4115709eb642f3e9c59c68a03121ea8e065b6528cca1ca4fcb70d54138f0e4a25af6698334be6fc9df35f5da55ceb8cab6f8b728e0987698a1717e8500" || !verifyNodeEd25519(pub, "no-a", hashEd, assinaturaEd) || verifyNodeEd25519(pub, "no-b", hashEd, assinaturaEd)) {
+  console.error("FAIL Ed25519 cross-implementation vector");
   process.exit(1);
 }
 
